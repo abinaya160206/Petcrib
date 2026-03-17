@@ -1,0 +1,772 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support PetCrib | Shop & Volunteer</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0284c7; /* Ocean Blue */
+            --primary-light: #38bdf8;
+            --secondary: #19ebd6; /* Orange Accent */
+            --secondary-dark: #0bd0bc;
+            --bg-color: #f0f9ff;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(251, 146, 60, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+
+        /* --- Header --- */
+        .donation-hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        .hero-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s forwards;
+        }
+
+        @keyframes slideUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .hero-section h2 {
+            font-size: 2.2rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .hero-section h2 span {
+            color: var(--primary);
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card:nth-child(1) { animation: slideUp 0.8s 0.2s forwards; }
+        .card:nth-child(2) { animation: slideUp 0.8s 0.4s forwards; }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .shop-card::before { background: linear-gradient(90deg, var(--primary), var(--primary-light)); }
+        .donation-card::before { background: linear-gradient(90deg, #f43f5e, #fb7185); }
+        .volunteer-card::before { background: linear-gradient(90deg, var(--secondary), #fde047); }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            background: var(--bg-color);
+        }
+
+        .shop-card .card-icon { color: var(--primary); }
+        .donation-card .card-icon { color: #f43f5e; background: #fff1f2; }
+        .volunteer-card .card-icon { color: var(--secondary); background: #fff7ed; }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        /* --- Shop Links --- */
+        .shop-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .shop-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 25px;
+            background: var(--white);
+            border: 2px solid var(--bg-color);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shop-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--primary);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .shop-btn.toy-btn::before { background: #d946ef; }
+
+        .shop-btn:hover {
+            color: var(--white);
+            border-color: transparent;
+            transform: translateX(5px);
+        }
+
+        .shop-btn:hover::before { width: 100%; }
+        
+        .shop-btn:hover i:last-child {
+            transform: translateX(5px);
+        }
+
+        .shop-btn i:first-child {
+            font-size: 1.2rem;
+            width: 30px;
+            opacity: 0.8;
+        }
+
+        .shop-btn i:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .shop-note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: var(--bg-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* --- Volunteer Form --- */
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1rem;
+            border: 2px solid var(--bg-color);
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.1);
+        }
+
+        .form-label {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            background: var(--white);
+            padding: 0 5px;
+            font-size: 1rem;
+        }
+
+        textarea + .form-label {
+            top: 20px;
+        }
+
+        /* Floating label active state */
+        .form-control:focus + .form-label,
+        .form-control:not(:placeholder-shown) + .form-label {
+            top: 0;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(45deg) translateY(100%);
+            transition: transform 0.6s ease;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 10px 20px rgba(234, 88, 12, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:hover::after {
+            transform: rotate(45deg) translateY(-100%);
+        }
+
+        /* --- Floating Shapes --- */
+        .shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            filter: blur(50px);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-light);
+            top: -100px;
+            right: -50px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(251, 146, 60, 0.3);
+            bottom: -150px;
+            left: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, 50px) rotate(10deg); }
+        }
+
+
+        /* Payment Options */
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .pay-method {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--bg-color);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pay-method i {
+            font-size: 1.2rem;
+        }
+
+        .pay-method.active {
+            border-color: #f43f5e;
+            background: #fff1f2;
+            color: #f43f5e;
+        }
+
+        .payment-details {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .payment-details.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                padding: 30px 20px;
+            }
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div class="shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="#" class="btn-donate">👤</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <div class="donation-hero" style="text-align: center; padding: 60px 20px 40px; position: relative; z-index: 10;">
+        <div class="logo-text" style="display: inline-flex; align-items: center; gap: 12px; font-size: 3rem; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -1px; margin-bottom: 10px;">
+            PetCrib <i class="fa-solid fa-paw" style="color: var(--secondary); animation: bounce 2s infinite ease-in-out;"></i>
+        </div>
+        <p class="tagline">Support Our Pets: Make a Difference Today</p>
+    </div>
+
+    <div class="container">
+        
+        <section class="hero-section">
+            <h2>Saving Paws, <span>Together</span></h2>
+            <p>Every animal at PetCrib dreams of loving support. Whether you're helping to provide food and comfort, or lending your time, your contribution makes a real difference in their journey toward health, happiness, and a forever home.</p>
+        </section>
+
+        <div class="grid-container">
+            
+            <!-- Shop Needs Section -->
+            <section class="card shop-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <h2>Shop Our Wishlist</h2>
+                <p>Help us directly by purchasing food, toys, and supplies from our preferred partners in India. Ship directly to the PetCrib shelter!</p>
+
+                <div class="shop-links">
+                    <a href="https://supertails.com/" target="_blank" class="shop-btn">
+                        <span><i class="fa-solid fa-bowl-food"></i> Buy Food via Supertails</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    
+                    <a href="https://www.amazon.in/s?k=dog+food" target="_blank" class="shop-btn">
+                        <span><i class="fa-solid fa-box-open"></i> Bulk Supplies via Amazon</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    
+                    <a href="https://zigly.com/" target="_blank" class="shop-btn toy-btn">
+                        <span><i class="fa-solid fa-baseball"></i> Donate Toys via Zigly</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="shop-note">
+                    <i class="fa-solid fa-circle-info"></i> Please use our designated shelter address during checkout.
+                </div>
+            </section>
+
+            <!-- Financial Support Section -->
+            <section class="card donation-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h2>Financial Support</h2>
+                <p>Support our medical bills, food costs, and shelter maintenance with a direct monetary gift.</p>
+
+                <form id="paymentForm" class="volunteer-form">
+                    <div class="form-group">
+                        <input type="text" id="pay_name" class="form-control" placeholder=" " required>
+                        <label for="pay_name" class="form-label">Full Name</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="pay_email" class="form-control" placeholder=" " required>
+                        <label for="pay_email" class="form-label">Email Address</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="number" id="pay_amount" class="form-control" placeholder=" " required min="1">
+                        <label for="pay_amount" class="form-label">Amount (₹)</label>
+                    </div>
+
+                    <div class="payment-methods">
+                        <div class="pay-method active" onclick="setPaymentMethod('card')">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Card</span>
+                        </div>
+                        <div class="pay-method" onclick="setPaymentMethod('upi')">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>UPI</span>
+                        </div>
+                    </div>
+
+                    <!-- Card Details -->
+                    <div id="cardDetails" class="payment-details active">
+                        <div class="form-group">
+                            <input type="text" id="card_number" class="form-control" placeholder=" " maxlength="19">
+                            <label for="card_number" class="form-label">Card Number</label>
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <div class="form-group" style="flex: 2;">
+                                <input type="text" id="card_expiry" class="form-control" placeholder=" " maxlength="5">
+                                <label for="card_expiry" class="form-label">Expiry (MM/YY)</label>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <input type="password" id="card_cvv" class="form-control" placeholder=" " maxlength="3">
+                                <label for="card_cvv" class="form-label">CVV</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI Details -->
+                    <div id="upiDetails" class="payment-details">
+                        <div class="form-group">
+                            <input type="text" id="upi_id" class="form-control" placeholder=" ">
+                            <label for="upi_id" class="form-label">UPI ID (e.g., user@bank)</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="paySubmitBtn">
+                        Donate Now <i class="fa-solid fa-lock"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Volunteer Section -->
+            <section class="card volunteer-card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <h2>Donate Your Time</h2>
+                <p>The gift of time is priceless! Our volunteers help with walking, cleaning, socialization, and making sure every pet feels loved.</p>
+
+                <form class="volunteer-form">
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-control" placeholder=" " required>
+                        <label for="name" class="form-label">Full Name</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-control" placeholder=" " required>
+                        <label for="email" class="form-label">Email Address</label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea id="message" class="form-control" placeholder=" " required></textarea>
+                        <label for="message" class="form-label">Why do you want to volunteer?</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Apply to Volunteer <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </section>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>PetCrib</h3>
+            <p>Connecting pets with loving families since 2025.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <p>&copy; 2025 PetCrib. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission logic
+        function handleSubmit(event, type) {
+            event.preventDefault();
+            const form = event.target;
+            let data = {};
+            let btnId = '';
+
+            if (type === 'volunteer') {
+                btnId = 'submitBtn';
+                data = {
+                    full_name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    message: document.getElementById('message').value.trim()
+                };
+            } else if (type === 'payment') {
+                btnId = 'paySubmitBtn';
+                data = {
+                    full_name: document.getElementById('pay_name').value.trim(),
+                    email: document.getElementById('pay_email').value.trim(),
+                    amount: document.getElementById('pay_amount').value,
+                    payment_method: activePaymentMethod,
+                    message: activePaymentMethod === 'card' ? "Card Payment Details Collected" : "UPI Payment ID: " + document.getElementById('upi_id').value
+                };
+            }
+
+            const btn = document.getElementById(btnId);
+            const originalText = btn.innerHTML;
+            
+            // Loading state
+            btn.innerHTML = 'Processing... <i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.style.pointerEvents = 'none';
+
+            // Send to backend
+            fetch("/api/donation/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
+            .then(result => {
+                // Success state
+                btn.style.background = '#22c55e'; // Green color for success
+                btn.innerHTML = (type === 'volunteer' ? 'Application Sent!' : 'Donation Received!') + ' <i class="fa-solid fa-check"></i>';
+                form.reset();
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                btn.style.background = '#ef4444'; // Red for error
+                btn.innerHTML = 'Error Processing <i class="fa-solid fa-xmark"></i>';
+            })
+            .finally(() => {
+                // Revert button after 3 seconds
+                setTimeout(() => {
+                    btn.style.background = ''; // Reverts to CSS background gradient
+                    btn.innerHTML = originalText;
+                    btn.style.pointerEvents = 'auto';
+                }, 3000);
+            });
+        }
+
+        // Attach listeners
+        document.querySelector('.volunteer-form:not(#paymentForm)').addEventListener('submit', (e) => handleSubmit(e, 'volunteer'));
+        document.getElementById('paymentForm').addEventListener('submit', (e) => handleSubmit(e, 'payment'));
+
+        // Payment Method Toggle
+        let activePaymentMethod = 'card';
+        function setPaymentMethod(method) {
+            activePaymentMethod = method;
+            
+            // UI Update
+            document.querySelectorAll('.pay-method').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.payment-details').forEach(el => el.classList.remove('active'));
+            
+            if (method === 'card') {
+                document.querySelector('.pay-method:nth-child(1)').classList.add('active');
+                document.getElementById('cardDetails').classList.add('active');
+            } else {
+                document.querySelector('.pay-method:nth-child(2)').classList.add('active');
+                document.getElementById('upiDetails').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

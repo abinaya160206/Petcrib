@@ -1,0 +1,523 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PetCrib | User Dashboard</title>
+
+<link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="{% static 'js/auth.js' %}"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Outfit',sans-serif;
+}
+
+body{
+background:#f3f4f6;
+color:#111827;
+}
+
+/* DASHBOARD LAYOUT */
+
+.dashboard-container{
+display:flex;
+min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:260px;
+background:#0f172a;
+color:white;
+padding:30px 20px;
+display:flex;
+flex-direction:column;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:30px;
+}
+
+.logo-icon{
+background:#3b82f6;
+padding:8px;
+border-radius:10px;
+}
+
+.logo h2{
+font-size:22px;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.nav-link{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+color:#cbd5f5;
+padding:12px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.nav-link:hover{
+background:#1e293b;
+color:white;
+}
+
+.logout-btn{
+margin-top:auto;
+color:#f87171;
+}
+
+/* MAIN CONTENT */
+
+.main{
+flex:1;
+padding:40px;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+margin-bottom:40px;
+}
+
+.header h1{
+font-size:28px;
+}
+
+/* PROFILE SECTION */
+
+.profile-container{
+display:grid;
+grid-template-columns:1fr 2fr;
+gap:30px;
+margin-bottom:40px;
+}
+
+.profile-card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.profile-card img{
+width:120px;
+height:120px;
+border-radius:50%;
+margin-bottom:15px;
+}
+
+.profile-card button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+background:#3b82f6;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* INFO CARDS */
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.info-card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* QUICK ACTIONS */
+
+.actions-section h2{
+margin-bottom:20px;
+}
+
+.actions-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.action-card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+cursor:pointer;
+transition:0.3s;
+}
+
+.action-card:hover{
+transform:translateY(-5px);
+}
+
+/* MODAL */
+
+.modal-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.modal{
+background:white;
+padding:30px;
+border-radius:20px;
+width:350px;
+}
+
+.modal input{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:15px;
+}
+
+.modal button{
+padding:10px;
+border:none;
+border-radius:8px;
+}
+
+.btn-save{
+background:#3b82f6;
+color:white;
+}
+
+.btn-cancel{
+background:#e5e7eb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="logo">
+<div class="logo-icon">
+<i data-lucide="paw-print"></i>
+</div>
+<h2>PetCrib</h2>
+</div>
+
+<nav class="nav-links">
+
+<a href="#" class="nav-link">
+<i data-lucide="layout-dashboard"></i>
+<span>Dashboard</span>
+</a>
+
+<a href="{% url 'adopt' %}" class="nav-link">
+<i data-lucide="search"></i>
+<span>Adopt Me</span>
+</a>
+
+<a href="{% url 'wellness' %}" class="nav-link">
+<i data-lucide="book-open"></i>
+<span>Parenting Tips</span>
+</a>
+
+<a href="{% url 'reviews' %}" class="nav-link">
+<i data-lucide="star"></i>
+<span>Reviews</span>
+</a>
+
+<a href="{% url 'donation' %}" class="nav-link">
+<i data-lucide="heart"></i>
+<span>Donation</span>
+</a>
+
+<a href="{% url 'volunteer' %}" class="nav-link">
+<i data-lucide="users"></i>
+<span>Volunteer</span>
+</a>
+
+<a href="{% url 'contact' %}" class="nav-link">
+<i data-lucide="mail"></i>
+<span>Contact</span>
+</a>
+
+<a href="{% url 'home' %}" class="nav-link logout-btn" onclick="logout()">
+<i data-lucide="log-out"></i>
+<span>Logout</span>
+</a>
+
+</nav>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+<div class="header">
+
+<div>
+<h1 id="welcomeText">Welcome back, User!</h1>
+<p>Manage your pet interests here.</p>
+</div>
+
+<p id="currentDate"></p>
+
+</div>
+
+
+<!-- PROFILE -->
+
+<div class="profile-container">
+
+<div class="profile-card">
+
+<img src="{% static 'images/plogo.jpeg' %}" id="profilePic">
+
+<h2 id="username">John Doe</h2>
+
+<p id="email">john@email.com</p>
+
+<button onclick="openModal()">Edit Profile</button>
+
+</div>
+
+
+<div class="info-grid">
+
+<div class="info-card">
+<h3>Activity</h3>
+<p>Last login: Today</p>
+</div>
+
+<div class="info-card">
+<h3>Favorites</h3>
+<p>4 pets saved</p>
+</div>
+
+<div class="info-card">
+<h3>Applications</h3>
+<p>1 pending</p>
+</div>
+
+<div class="info-card">
+<h3>Badges</h3>
+<p>Premium Donor</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Quick Actions -->
+        <section class="actions-section">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <div class="action-card">
+                    <div class="icon-box bg-blue">
+                        <i data-lucide="dog"></i>
+                    </div>
+                    <h4>Adopt Me</h4>
+                    <p>Find pets waiting for a forever home near you.</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon-box bg-purple">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <h4>Parenting Tips</h4>
+                    <p>Learn how to take care of your furry friends.</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon-box bg-amber">
+                        <i data-lucide="message-square"></i>
+                    </div>
+                    <h4>Reviews</h4>
+                    <p>See what others have to say about their journey.</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon-box bg-pink">
+                        <i data-lucide="hand-heart"></i>
+                    </div>
+                    <h4>Donation</h4>
+                    <p>Support our mission to rescue more animals.</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon-box bg-emerald">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <h4>Volunteer</h4>
+                    <p>Become a part of our rescue team today.</p>
+                </div>
+                <div class="action-card">
+                    <div class="icon-box bg-indigo">
+                        <i data-lucide="phone"></i>
+                    </div>
+                    <h4>Contact Us</h4>
+                    <p>Need help? Our team is here for you 24/7.</p>
+                </div>
+            </div>
+        </section>
+</main>
+
+</div>
+
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="modal-overlay" id="modalOverlay">
+
+<div class="modal">
+
+<h3>Edit Profile</h3>
+
+<label>Name</label>
+<input type="text" id="editName">
+
+<label>Email</label>
+<input type="email" id="editEmail">
+
+<button class="btn-save" onclick="saveProfile()">Save</button>
+<button class="btn-cancel" onclick="closeModal()">Cancel</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+lucide.createIcons()
+
+const dateEl=document.getElementById("currentDate")
+dateEl.innerText=new Date().toDateString()
+
+document.addEventListener("DOMContentLoaded", () => {
+    const storedEmail = localStorage.getItem("userEmail")
+    const storedName = localStorage.getItem("userName")
+
+    if (storedName) {
+        document.getElementById("username").innerText = storedName
+        document.getElementById("welcomeText").innerText = "Welcome back, " + storedName
+        document.getElementById("editName").value = storedName
+    }
+
+    if (storedEmail) {
+        document.getElementById("email").innerText = storedEmail
+        document.getElementById("editEmail").value = storedEmail
+        
+        // Fetch real stats from backend
+        fetch(`/api/profile-stats/?email=${storedEmail}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    document.querySelector(".info-card:nth-child(1) p").innerText = "Last login: Today";
+                    document.querySelector(".info-card:nth-child(2) p").innerText = `${data.stats.favorites} pets saved`;
+                    document.querySelector(".info-card:nth-child(3) p").innerText = `${data.stats.applications} pending`;
+                    document.querySelector(".info-card:nth-child(4) p").innerText = data.stats.badges;
+                }
+            })
+            .catch(err => console.error("Error fetching stats:", err));
+    }
+})
+
+const overlay=document.getElementById("modalOverlay")
+
+function openModal(){
+
+document.getElementById("editName").value=document.getElementById("username").innerText
+document.getElementById("editEmail").value=document.getElementById("email").innerText
+
+overlay.style.display="flex"
+}
+
+function closeModal(){
+overlay.style.display="none"
+}
+
+function saveProfile(){
+
+const newName=document.getElementById("editName").value
+const email=document.getElementById("email").innerText
+
+// Call backend to persist changes
+fetch("/api/update-profile/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, name: newName })
+})
+.then(res => res.json())
+.then(data => {
+    if (data.status === "success") {
+        document.getElementById("username").innerText=newName
+        document.getElementById("welcomeText").innerText = "Welcome back, " + newName
+        localStorage.setItem("userName",newName)
+        closeModal()
+        alert("Profile updated successfully! 🐾")
+    } else {
+        alert("Error updating profile: " + data.message)
+    }
+})
+.catch(err => {
+    console.error("Error updating profile:", err);
+    // Fallback to local storage if API fails
+    document.getElementById("username").innerText=newName
+    localStorage.setItem("userName",newName)
+    closeModal()
+});
+
+}
+
+function logout(){
+
+localStorage.clear()
+alert("Logged out")
+
+}
+
+</script>
+
+</body>
+</html>

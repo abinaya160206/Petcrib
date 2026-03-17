@@ -1,0 +1,337 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCrib | Find Your New Best Friend</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --primary-color: #125270; /* Teal */
+            --secondary-color: #3289e0; /* Burnt Orange */
+            --dark-color: #125270;
+            --light-color: #6bbef1;
+            --bg-color: #97cbf0;
+            --text-color: #333;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80);
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: #218c7e;
+        }
+
+        /* --- FEATURED PETS --- */
+        .featured {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pet-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pet-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .pet-info {
+            padding: 1.5rem;
+        }
+
+        .pet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .pet-name {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .pet-breed {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .pet-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background-color: #e0f2f1;
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .adopt-link {
+            display: block;
+            text-align: center;
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* --- HOW IT WORKS --- */
+        .how-it-works {
+            background-color: #fdf6e3; /* Soft cream */
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+
+        .step-card {
+            flex: 1;
+            min-width: 250px;
+            padding: 2rem;
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+        }
+    </style>
+    </head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}" class="active">Home</a></li>
+                <li><a href="{% url 'adopt' %}">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="{% url 'dashboard' %}" class="btn-donate">👤</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Find Your New Best Friend</h1>
+        <p>Every pet deserves a loving home. Start your adoption journey with PetCrib today.</p>
+        <a href="{% url 'adopt' %}"> <button class="hero-btn">Browse Pets</button></a>
+    </section>
+
+    <section class="how-it-works">
+        <div class="section-title">
+            <h2>How it Works</h2>
+            <p>Adopting from PetCrib is simple and safe.</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-icon">🔎</div>
+                <h3>1. Search</h3>
+                <p>Browse our available pets and filter by breed, age, or size.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">🤝</div>
+                <h3>2. Meet</h3>
+                <p>Schedule a visit to meet your potential new family member.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">🏠</div>
+                <h3>3. Adopt</h3>
+                <p>Complete the paperwork and bring your new best friend home!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="section-title">
+            <h2>Pets Waiting for You</h2>
+            <p>These cuties are ready to go home.</p>
+        </div>
+
+        <div class="pet-grid" id="pet-grid">
+            <!-- Pets will be loaded here from the database -->
+            <div class="pet-card">
+                <div class="pet-info">
+                    <p>Loading pets...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3>PetCrib</h3>
+            <p>Connecting pets with loving families since 2025.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <p>&copy; 2025 PetCrib. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        async function fetchPets() {
+            try {
+                const response = await fetch('/api/pets/');
+                const pets = await response.json();
+                const petGrid = document.getElementById('pet-grid');
+                petGrid.innerHTML = '';
+
+                // Show only first 3 pets on home page
+                pets.slice(0, 3).forEach(pet => {
+                    const petCard = document.createElement('div');
+                    petCard.className = 'pet-card';
+                    petCard.innerHTML = `
+                        <img src="${pet.image || '{% static "images/default-pet.jpg" %}'}" alt="${pet.name}" class="pet-img">
+                        <div class="pet-info">
+                            <div class="pet-header">
+                                <h3 class="pet-name">${pet.name}</h3>
+                                <span class="tag">${pet.pet_type}</span>
+                            </div>
+                            <span class="pet-breed">${pet.breed} • ${pet.age}</span>
+                            <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">${pet.description}</p>
+                            <a href="{% url 'adopt' %}" class="adopt-link">Meet ${pet.name}</a>
+                        </div>
+                    `;
+                    petGrid.appendChild(petCard);
+                });
+            } catch (error) {
+                console.error('Error fetching pets:', error);
+                document.getElementById('pet-grid').innerHTML = '<p>Error loading pets. Please try again later.</p>';
+            }
+        }
+
+        window.onload = fetchPets;
+    </script>
+</body>
+</html>.

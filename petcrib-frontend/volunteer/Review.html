@@ -1,0 +1,632 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCrib | Professional User Reviews</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #f43f5e;
+            --accent: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Decorative Elements */
+        .blob {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        .blob-1 { top: -100px; left: -100px; }
+        .blob-2 { bottom: -100px; right: -100px; }
+
+        .reviews-hero {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            filter: drop-shadow(0 4px 6px rgba(99, 102, 241, 0.2));
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 10px auto 0;
+            font-weight: 500;
+        }
+
+        .main-layout {
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 40px;
+        }
+
+        /* Form Styling */
+        .form-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 32px;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .form-container h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            margin-left: 4px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px 14px 48px;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-main);
+            transition: var(--transition);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .form-group textarea {
+            padding: 18px;
+            resize: none;
+            min-height: 120px;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group input:focus + i {
+            color: var(--primary);
+        }
+
+        /* Star Rating Logic */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .star-rating input { display: none; }
+        .star-rating label {
+            font-size: 1.8rem;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 0;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: var(--accent);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 20px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .submit-btn i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(4px);
+        }
+
+        /* Reviews List */
+        .reviews-section {
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .review-stats {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .stats-badge {
+            background: var(--primary-light);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .reviews-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow);
+            border-color: var(--primary-light);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .user-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .user-details h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .star-display {
+            color: var(--accent);
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+        }
+
+        .review-body {
+            font-size: 1.05rem;
+            color: #475569;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px dashed rgba(0,0,0,0.05);
+            border-radius: 32px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+       
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                position: static;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2.5rem; }
+            .form-container { padding: 30px 20px; }
+            .review-card { padding: 20px; }
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}" class="active">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="{% url 'dashboard' %}" class="btn-donate">👤</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <div class="reviews-hero" style="padding-bottom: 60px;">
+        <div class="logo-area" style="padding-top: 60px;">
+            <i class="fas fa-paw logo-icon"></i>
+            <h1 style="font-size: 3.5rem;">PetCrib Reviews</h1>
+        </div>
+        <p class="header-sub" style="text-align: center; margin: 10px auto 0;">Hear from our community of loving pet parents and share your own adoption journey.</p>
+    </div>
+
+    <main class="main-layout">
+        <aside class="form-container">
+            <h2><i class="fas fa-pen-nib" style="color: var(--primary);"></i> Share your Story</h2>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>How would you rate your experience?</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating" id="star5" value="5" required><label for="star5" title="5 stars"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars"><i class="fas fa-star"></i></label>
+                        <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star"><i class="fas fa-star"></i></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Experience</label>
+                    <textarea id="message" placeholder="Tell us about your new friend..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Publish Review</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </aside>
+
+        <section class="reviews-section">
+            <div class="section-header">
+                <h2>Community Feed</h2>
+                <div class="review-stats">
+                    <span id="reviewCount">0 Reviews</span>
+                    <span class="stats-badge"><i class="fas fa-check-circle"></i> Verified</span>
+                </div>
+            </div>
+
+            <div id="reviewsContainer" class="reviews-container">
+                <!-- Initial Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-comment-dots"></i>
+                    <h3>No reviews yet</h3>
+                    <p>Be the first to share your experience with the community!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("reviewForm");
+        const container = document.getElementById("reviewsContainer");
+        const emptyState = document.getElementById("emptyState");
+        const countDisplay = document.getElementById("reviewCount");
+        const submitBtn = document.getElementById("submitBtn");
+
+        let reviews = [];
+
+        // Helper to get initials
+        const getInitials = (name) => {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        };
+
+        // Render Reviews
+        const renderReviews = () => {
+            if (reviews.length === 0) {
+                emptyState.style.display = 'block';
+                countDisplay.textContent = '0 Reviews';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            countDisplay.textContent = `${reviews.length} Review${reviews.length > 1 ? 's' : ''}`;
+            
+            // We only need to render the NEWEST review if we use prepend
+            // But for a full refresh:
+            container.innerHTML = reviews.map((rev, index) => `
+                <div class="review-card" style="animation-delay: ${index * 0.1}s">
+                    <div class="review-header">
+                        <div class="user-meta">
+                            <div class="user-avatar">${rev.initials}</div>
+                            <div class="user-details">
+                                <h3>${rev.name}</h3>
+                                <div class="review-date">${rev.date}</div>
+                            </div>
+                        </div>
+                        <div class="star-display">
+                            ${'<i class="fas fa-star"></i>'.repeat(rev.rating)}${'<i class="far fa-star"></i>'.repeat(5 - rev.rating)}
+                        </div>
+                    </div>
+                    <div class="review-body">
+                        ${rev.message}
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            // Button Loading State
+            const btnText = submitBtn.querySelector('span');
+            const originalText = btnText.textContent;
+            btnText.textContent = "Publishing...";
+            submitBtn.style.opacity = "0.7";
+            submitBtn.style.pointerEvents = "none";
+
+            setTimeout(() => {
+                const name = document.getElementById("name").value;
+                const message = document.getElementById("message").value;
+                const rating = document.querySelector('input[name="rating"]:checked').value;
+                
+                const newReview = {
+                    name,
+                    message,
+                    rating: parseInt(rating),
+                    initials: getInitials(name),
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                };
+
+                reviews.unshift(newReview);
+                renderReviews();
+
+                // Reset
+                form.reset();
+                btnText.textContent = originalText;
+                submitBtn.style.opacity = "1";
+                submitBtn.style.pointerEvents = "all";
+
+                // Dynamic success feedback could go here
+            }, 800);
+        });
+
+        // Add some sample reviews for a professional look
+        const seedReviews = [
+            {
+                name: "Sarah Johnson",
+                message: "Adopting 'Cooper' was the best decision of our lives. The process was smooth and the support from PetCrib was incredible even weeks after adoption!",
+                rating: 5,
+                initials: "SJ",
+                date: "Oct 12, 2025"
+            },
+            {
+                name: "Michael Chen",
+                message: "Great interface and found exactly the type of companion I was looking for. Highly recommend to anyone looking to give a pet a forever home.",
+                rating: 5,
+                initials: "MC",
+                date: "Sep 28, 2025"
+            }
+        ];
+
+        window.onload = () => {
+            reviews = [...seedReviews];
+            renderReviews();
+        };
+    </script>
+    <footer>
+        <div class="footer-content">
+            <h3>PetCrib</h3>
+            <p>Connecting pets with loving families since 2025.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <p>&copy; 2025 PetCrib. All rights reserved.</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

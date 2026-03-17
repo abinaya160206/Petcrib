@@ -1,0 +1,527 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petcrib - Join the Family</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Poppins:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script>
+        // Redirect if already logged in
+        if (localStorage.getItem("isLoggedIn") === "true") {
+            window.location.href = "{% url 'dashboard' %}";
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #acd8f5;
+            --secondary: #2417ce;
+            --tertiary: #FFD56F;
+            --accent: #939B62;
+            --background: #FDF9F1;
+            --text-main: #4A4A4A;
+            --text-light: #7A7A7A;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--background);
+            background-image: radial-gradient(var(--secondary) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Animated Background Blobs */
+        .blob-bg {
+            position: fixed;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: var(--tertiary);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        .blob-bg2 {
+            position: fixed;
+            bottom: -150px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: -1;
+            animation: float 12s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(40px, 40px) scale(1.1);
+            }
+        }
+
+        .signup-wrapper {
+            display: flex;
+            width: 1000px;
+            max-width: 95%;
+            min-height: 650px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            z-index: 10;
+            margin: 20px 0;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signup-hero {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .signup-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0.8;
+            mix-blend-mode: overlay;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .signup-form-area {
+            flex: 1.2;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            background: var(--white);
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .form-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2em;
+            color: var(--text-main);
+            margin: 0 0 5px 0;
+        }
+
+        .form-header h4 {
+            font-family: 'Nunito', sans-serif;
+            color: var(--accent);
+            font-size: 1.1em;
+            margin: 0 0 25px 0;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.85em;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #F7F7F7;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: var(--white);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(255, 178, 107, 0.1);
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(255, 123, 84, 0.2);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(255, 123, 84, 0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95em;
+            color: var(--text-light);
+        }
+
+        .login-link a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9em;
+            min-height: 20px;
+        }
+
+        /* Success Overlay */
+        .success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 20;
+            padding: 40px;
+            box-sizing: border-box;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .signup-wrapper {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .signup-hero {
+                height: 150px;
+                padding: 20px;
+            }
+
+            .signup-hero img {
+                height: 150px;
+            }
+
+            .hero-content h2 {
+                font-size: 1.5em;
+            }
+
+            .signup-form-area {
+                padding: 30px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob-bg"></div>
+    <div class="blob-bg2"></div>
+
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="#" class="btn-donate">👤</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <main>
+        <div class="signup-wrapper">
+        <div class="signup-hero">
+            <img src="login_hero.png" alt="Happy pets"
+                onerror="this.src='https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&q=80&w=800'">
+            <div class="hero-content">
+                <h2>Join Our Family 🐾</h2>
+                <p>Start your journey to finding a lifelong friend today.</p>
+            </div>
+        </div>
+
+        <div class="signup-form-area">
+            <div id="successOverlay" class="success-overlay">
+                <h1 style="color: var(--accent); font-family: 'Poppins', sans-serif;">🎉 Awesome!</h1>
+                <p>Registration successful! Welcome to <strong>PetCrib</strong>.</p>
+                <p>Redirecting to login page...</p>
+            </div>
+
+                <img src="{% static 'images/plogo.jpeg' %}" alt="Logo" class="logo-img"
+                    onerror="this.src='https://via.placeholder.com/40x40/FF7B54/FFFFFF?text=P'">
+                <span class="logo-text">Petcrib</span>
+
+            <div class="form-header">
+                <h1>Register</h1>
+                <h4>✨ Make A Move 🪄</h4>
+            </div>
+
+            <form id="signupForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="John Doe" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm">Confirm Password</label>
+                        <input type="password" id="confirm" name="confirm" placeholder="••••••••" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="signup-btn">Sign Up</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="{% url 'login' %}">Login</a>
+            </div>
+            <div id="message" class="message"></div>
+        </div>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById("signupForm");
+        const messageDiv = document.getElementById("message");
+        const successOverlay = document.getElementById("successOverlay");
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const fullname = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const password = document.getElementById("password").value;
+            const confirm = document.getElementById("confirm").value;
+            const btn = this.querySelector('.signup-btn');
+            const originalText = btn.innerText;
+
+            if (!fullname || !email || !phone || !password || !confirm) {
+                messageDiv.style.color = "red";
+                messageDiv.textContent = "Please fill all fields!";
+                return;
+            }
+
+            if (password !== confirm) {
+                messageDiv.style.color = "red";
+                messageDiv.textContent = "Passwords do not match!";
+                return;
+            }
+
+            // Show loading state
+            btn.innerText = 'Creating Account...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+            messageDiv.textContent = "";
+
+            try {
+                const response = await fetch("/api/signup/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        fullname,
+                        email,
+                        phone,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Success! Show overlay and redirect to login
+                    successOverlay.style.display = 'flex';
+                    setTimeout(() => {
+                        window.location.href = "{% url 'login' %}";
+                    }, 2000);
+                } else {
+                    btn.innerText = originalText;
+                    btn.style.opacity = '1';
+                    btn.disabled = false;
+                    messageDiv.style.color = "red";
+                    messageDiv.textContent = data.message || "Signup failed! Try another email.";
+                }
+
+            } catch (err) {
+                console.error(err);
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+                btn.disabled = false;
+                messageDiv.style.color = "red";
+                messageDiv.textContent = "Server error! Please check if your backend is running.";
+
+                // Simulation for UI testing
+                /*
+                successOverlay.style.display = 'flex';
+                setTimeout(() => { window.location.href = "login.html"; }, 2000);
+                */
+            }
+        });
+    </script>
+</body>
+</html>

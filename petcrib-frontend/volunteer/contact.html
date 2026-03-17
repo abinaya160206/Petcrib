@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | PetCrib 🐾</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Poppins:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'volunteer/contact.css' %}">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="blob-bg"></div>
+    <div class="blob-bg2"></div>
+
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}" class="active">Contact us</a></li>
+            </ul>
+
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="#" class="btn-donate">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1>Get In Touch with <span>PetCrib</span> 🐾</h1>
+            <p>Whether you're ready to adopt, volunteer, or just have a question, we're here to help!</p>
+        </section>
+
+        <div class="contact-grid">
+            <div class="info-container">
+                <div class="info-card">
+                    <div class="icon-box">📧</div>
+                    <div class="info-text">
+                        <h3>Adoption Inquiries</h3>
+                        <p>Have a question about a specific pet or process?</p>
+                        <a href="mailto:adopt@petcrib.org">adopt@petcrib.org</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon-box">🐾</div>
+                    <div class="info-text">
+                        <h3>General & Volunteer</h3>
+                        <p>For volunteering, donations, or general questions.</p>
+                        <a href="mailto:info@petcrib.org">info@petcrib.org</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="icon-box">📍</div>
+                    <div class="info-text">
+                        <h3>Our Location</h3>
+                        <p>Visit us or send us pawsitive vibes!</p>
+                        <p>Chennai, India</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.instagram.com/pet_crib__" target="_blank" class="social-btn instagram">
+                        <span>Follow us on Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <form id="contactForm" class="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <p>We'll bark back at you as soon as possible!</p>
+
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" required>
+                            <option value="" disabled selected>-- Select One --</option>
+                            <option value="adoption_query">Question about Adoption</option>
+                            <option value="volunteer">Volunteer Opportunity</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span>Send Message</span>
+                        <div class="loader"></div>
+                    </button>
+                </form>
+
+                <div id="successOverlay" class="status-overlay">
+                    <div class="status-content">
+                        <div class="status-icon">✅</div>
+                        <h3>Message Sent!</h3>
+                        <p>Thank you for contacting PetCrib 🐾. We'll get back to you soon.</p>
+                        <button class="reset-btn" onclick="resetForm()">Send Another</button>
+                    </div>
+                </div>
+
+                <div id="errorOverlay" class="status-overlay error">
+                    <div class="status-content">
+                        <div class="status-icon">❌</div>
+                        <h3>Oops!</h3>
+                        <p>Something went wrong. Please try again later.</p>
+                        <button class="reset-btn" onclick="closeOverlay('errorOverlay')">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h3>PetCrib</h3>
+            <p>Connecting pets with loving families since 2025.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <p>&copy; 2025 PetCrib. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const submitBtn = document.getElementById("submitBtn");
+        const successOverlay = document.getElementById("successOverlay");
+        const errorOverlay = document.getElementById("errorOverlay");
+
+        contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Loading state
+            submitBtn.classList.add("loading");
+            submitBtn.disabled = true;
+
+            const data = {
+                name: document.getElementById("name").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                subject: document.getElementById("subject").value,
+                message: document.getElementById("message").value.trim()
+            };
+
+            fetch("/api/contact/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(result => {
+                    successOverlay.classList.add("active");
+                    contactForm.reset();
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                    errorOverlay.classList.add("active");
+                })
+                .finally(() => {
+                    submitBtn.classList.remove("loading");
+                    submitBtn.disabled = false;
+                });
+        });
+
+        function resetForm() {
+            successOverlay.classList.remove("active");
+        }
+
+        function closeOverlay(id) {
+            document.getElementById(id).classList.remove("active");
+        }
+    </script>
+</body>
+
+</html>

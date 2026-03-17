@@ -1,0 +1,469 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption | Find Your Best Friend</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    
+    <style>
+        :root {
+            --primary-accent: #5aa9e6;
+            --secondary-accent: #ff6b6b;
+            --hover-accent: #e65a5a;
+            --bg-color: #f0f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #baebf0 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .page-title-section {
+            text-align: center;
+            max-width: 1200px;
+            margin: 40px auto 80px;
+            padding: 20px 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .page-title-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #0984e3, var(--primary-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .page-title-section p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Search & Filter Bar */
+        .controls {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            background: white;
+            box-shadow: 0 6px 20px rgba(90, 169, 230, 0.2);
+        }
+
+        /* Pet List Grid */
+        .pet-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .pet-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: rgba(90, 169, 230, 0.4);
+        }
+
+        .image-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .pet-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pet-card:hover .pet-image {
+            transform: scale(1.1);
+        }
+
+        .availability-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        .badge-available { background: #00b894; color: white; }
+        .badge-adopted { background: #636e72; color: white; }
+
+        .pet-info {
+            padding: 25px;
+        }
+
+        .pet-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pet-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .meta-item {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .pet-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        .adopt-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--secondary-accent), #ff8e8e);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .adopt-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--hover-accent), var(--secondary-accent));
+            box-shadow: 0 8px 25px rgba(230, 90, 90, 0.4);
+        }
+
+        .adopt-button:disabled {
+            background: #dfe6e9;
+            color: #b2bec3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Loading Spinner */
+        .loader-container {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(90, 169, 230, 0.2);
+            border-top: 5px solid var(--primary-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+            background: var(--glass-bg);
+            border-radius: 24px;
+        }
+
+        .empty-state h2 {
+            font-size: 2rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            header { padding: 40px 20px; }
+            .pet-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}" class="active">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="{% url 'dashboard' %}" class="btn-donate">👤</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <div class="page-title-section">
+        <h1>Adopt Me! 🐾</h1>
+        <p>Your new best friend is just a click away. Find, love, and adopt.</p>
+    </div>
+
+    <div class="controls">
+        <div class="search-container">
+            <input type="text" id="petSearch" placeholder="Search by name, breed, or type...">
+        </div>
+    </div>
+
+    <div class="pet-list" id="petList">
+        <div class="loader-container">
+            <div class="spinner"></div>
+            <p>Meeting our friends...</p>
+        </div>
+    </div>
+
+    <script>
+        const petListContainer = document.getElementById('petList');
+        const petSearchInput = document.getElementById('petSearch');
+        let allPets = [];
+
+        // Authentication Check
+        const checkAuth = () => {
+            const userEmail = localStorage.getItem("userEmail");
+            if (!userEmail) {
+                // Gentle overlay instead of harsh alert if possible, 
+                // but keeping original logic for functionality
+                alert("Please login to adopt a pet!");
+                window.location.href = "{% url 'login' %}";
+            }
+        };
+
+        // Render Pet Cards
+        function renderPets(pets) {
+            if (pets.length === 0) {
+                petListContainer.innerHTML = `
+                    <div class="empty-state">
+                        <h2>No pets found 🦴</h2>
+                        <p>Try searching for something else!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            petListContainer.innerHTML = pets.map((pet, index) => `
+                <div class="pet-card" style="animation-delay: ${index * 0.1}s" data-pet-id="${pet.id}">
+                    <div class="image-wrapper">
+                        <span class="availability-badge ${pet.available ? 'badge-available' : 'badge-adopted'}">
+                            ${pet.available ? 'Available' : 'Adopted'}
+                        </span>
+                        <img class="pet-image" src="${pet.image || '{% static "images/default-pet.jpg" %}'}" alt="${pet.name}" 
+                             onerror="this.src='{% static "images/default-pet.jpg" %}'">
+                    </div>
+                    <div class="pet-info">
+                        <div class="pet-name">
+                            ${pet.name}
+                            <span style="font-size: 1.2rem">${pet.pet_type === 'Dog' ? '🐶' : pet.pet_type === 'Cat' ? '🐱' : '🐾'}</span>
+                        </div>
+                        <div class="pet-meta">
+                            <div class="meta-item"><strong>Age:</strong> ${pet.age}</div>
+                            <div class="meta-item"><strong>Breed:</strong> ${pet.breed}</div>
+                            <div class="meta-item"><strong>Type:</strong> ${pet.pet_type}</div>
+                        </div>
+                        <p class="pet-description">${pet.description || "A lovely friend waiting for a warm home and lots of cuddles."}</p>
+                        <button class="adopt-button" 
+                            ${!pet.available ? 'disabled' : ''} 
+                            onclick="handleAdoption(${pet.id})">
+                            ${pet.available ? `Adopt ${pet.name}` : "Already Found a Home"}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Fetch Pets
+        async function fetchPets() {
+            try {
+                // Using the specific API URL provided in the original code
+                const response = await fetch("/api/pets/");
+                if (!response.ok) throw new Error('Network response was not ok');
+                
+                allPets = await response.json();
+                renderPets(allPets);
+            } catch (error) {
+                console.error("Error fetching pets:", error);
+                petListContainer.innerHTML = `
+                    <div class="empty-state" style="border-color: #ff7675;">
+                        <h2 style="color: #d63031">Oops! Failed to load pets</h2>
+                        <p>Our little friends are napping. Please try again later.</p>
+                        <button class="adopt-button" style="width: auto; margin-top: 20px; padding: 12px 30px;" onclick="fetchPets()">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Search Logic
+        petSearchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredPets = allPets.filter(pet => 
+                pet.name.toLowerCase().includes(searchTerm) ||
+                pet.breed.toLowerCase().includes(searchTerm) ||
+                pet.pet_type.toLowerCase().includes(searchTerm)
+            );
+            renderPets(filteredPets);
+        });
+
+        // Adoption Logic
+        function handleAdoption(petId) {
+            checkAuth();
+            if (petId) {
+                window.location.href = `{% url 'adoption_form' %}?pet_id=${petId}`;
+            }
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchPets();
+        });
+    </script>
+    <footer>
+        <div class="footer-content">
+            <h3>PetCrib</h3>
+            <p>Connecting pets with loving families since 2025.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <p>&copy; 2025 PetCrib. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

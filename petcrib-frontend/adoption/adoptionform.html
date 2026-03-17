@@ -1,0 +1,653 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Application | Find Your Forever Friend</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    
+    <style>
+        :root {
+            --primary-accent: #5aa9e6;
+            --secondary-accent: #ff6b6b;
+            --hover-accent: #e65a5a;
+            --bg-color: #f0f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #baebf0 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-top: 80px; /* Space for navbar */
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #0984e3, var(--primary-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .form-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 33.33%;
+            background: linear-gradient(90deg, var(--primary-accent), #0984e3);
+            transition: width 0.5s ease;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .step-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .step-label.active { color: var(--primary-accent); }
+        .step-label.completed { color: #00b894; }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 2px solid #dfe6e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .active .step-icon { border-color: var(--primary-accent); color: var(--primary-accent); transform: scale(1.1); }
+        .completed .step-icon { border-color: #00b894; background: #00b894; color: white; }
+
+        /* Form Elements */
+        fieldset {
+            border: none;
+            display: none;
+        }
+
+        fieldset.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .step-header {
+            margin-bottom: 30px;
+        }
+
+        .step-header h2 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 4px rgba(90, 169, 230, 0.1);
+        }
+
+        textarea.form-control {
+            padding-left: 15px;
+            min-height: 120px;
+        }
+
+        /* Radio Cards */
+        .radio-grid {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-card {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .radio-card input { display: none; }
+
+        .radio-label {
+            padding: 12px;
+            border: 2px solid #dfe6e9;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .radio-card input:checked + .radio-label {
+            border-color: var(--primary-accent);
+            background: rgba(90, 169, 230, 0.05);
+            color: var(--primary-accent);
+        }
+
+        /* Buttons */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-next { background: var(--primary-accent); color: white; margin-left: auto; }
+        .btn-prev { background: #dfe6e9; color: var(--text-muted); }
+        .btn-submit { background: var(--secondary-accent); color: white; font-size: 1.1rem; }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .btn-submit:hover { background: var(--hover-accent); }
+
+        /* Success Message */
+        #success-message {
+            display: none;
+            text-align: center;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #00b894;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}" class="active">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="{% url 'dashboard' %}" class="btn-donate">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-header" id="mainHeader">
+            <h1>Application Form 🐾</h1>
+            <p>Finding a "forever" home, one application at a time.</p>
+        </div>
+
+        <div class="form-card" id="formWrapper">
+            <!-- Progress Bar Tracker -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step-label active" data-step="1">
+                        <div class="step-icon"><i class="fa-solid fa-user"></i></div>
+                        <span>Contact</span>
+                    </div>
+                    <div class="step-label" data-step="2">
+                        <div class="step-icon"><i class="fa-solid fa-house"></i></div>
+                        <span>Environment</span>
+                    </div>
+                    <div class="step-label" data-step="3">
+                        <div class="step-icon"><i class="fa-solid fa-paw"></i></div>
+                        <span>Experience</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="adoptionForm">
+                <!-- STEP 1: Contact -->
+                <fieldset class="active" id="step1">
+                    <div class="step-header">
+                        <h2><i class="fa-solid fa-id-card"></i> About You</h2>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="name">Full Name *</label>
+                            <div class="input-icon-wrapper">
+                                <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <div class="input-icon-wrapper">
+                                <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <div class="input-icon-wrapper">
+                                <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" required>
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-next" onclick="nextStep(2)">
+                            Next Section <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </fieldset>
+
+                <!-- STEP 2: The Pet & Housing -->
+                <fieldset id="step2">
+                    <div class="step-header">
+                        <h2><i class="fa-solid fa-house-chimney-window"></i> The Pet & Housing</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="petChoice">Which pet are you applying for?</label>
+                        <div class="input-icon-wrapper">
+                            <input type="text" id="petChoice" class="form-control" placeholder="Pet Name (e.g., Bella)">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="housing">Your Living Situation *</label>
+                            <select id="housing" class="form-control" style="padding-left: 15px;" required>
+                                <option value="" disabled selected>Select housing type...</option>
+                                <option value="house">House</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="condo">Condo / Townhouse</option>
+                                <option value="farm">Farm / Acreage</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Do you have a fenced yard? *</label>
+                            <div class="radio-grid">
+                                <label class="radio-card">
+                                    <input type="radio" name="yard" value="yes" required>
+                                    <div class="radio-label">
+                                        <i class="fa-solid fa-check"></i> Yes
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="yard" value="no">
+                                    <div class="radio-label">
+                                        <i class="fa-solid fa-xmark"></i> No
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-prev" onclick="prevStep(1)">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-next" onclick="nextStep(3)">
+                            Next Step <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </fieldset>
+
+                <!-- STEP 3: Experience -->
+                <fieldset id="step3">
+                    <div class="step-header">
+                        <h2><i class="fa-solid fa-hand-holding-medical"></i> Experience & Care</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Describe your previous experience with pets *</label>
+                        <textarea id="experience" class="form-control" placeholder="Tell us about the pets you've had in the past or currently have..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hoursAlone">How many hours will the pet be alone daily? *</label>
+                        <div class="input-icon-wrapper">
+                            <input type="number" id="hoursAlone" class="form-control" min="0" max="24" placeholder="e.g., 4" required>
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-prev" onclick="prevStep(2)">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-submit" id="submitBtn">
+                            <span>Submit Application</span>
+                            <div class="spinner" id="btnSpinner"></div>
+                            <i class="fa-solid fa-paper-plane" id="submitIcon"></i>
+                        </button>
+                    </div>
+                </fieldset>
+            </form>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-message">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Application Received!</h2>
+            <p>Thank you for offering your home to one of our pets. 🐾<br>Our team will review your application and get back to you within 48 hours.</p>
+            <a href="{% url 'home' %}" class="btn btn-next" style="display: inline-flex; margin-top: 20px;">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // URL parameter parsing
+        const params = new URLSearchParams(window.location.search);
+        const petId = params.get("pet_id") || ""; 
+
+        // Pre-fill email and name from localStorage if available
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedName = localStorage.getItem("userName");
+            const storedEmail = localStorage.getItem("userEmail");
+            if(storedName) document.getElementById("name").value = storedName;
+            if(storedEmail) document.getElementById("email").value = storedEmail;
+        });
+
+        // --- Multi-step Form Logic ---
+        let currentStep = 1;
+
+        function validateStep(step) {
+            const fieldset = document.getElementById(`step${step}`);
+            const inputs = fieldset.querySelectorAll('[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    isValid = false;
+                }
+            });
+
+            if (step === 2) {
+                const yardRadios = document.querySelectorAll('input[name="yard"]');
+                let isChecked = false;
+                yardRadios.forEach(radio => { if(radio.checked) isChecked = true; });
+                if(!isChecked) {
+                    yardRadios[0].setCustomValidity("Please select an option.");
+                    yardRadios[0].reportValidity();
+                    isValid = false;
+                } else {
+                    yardRadios[0].setCustomValidity("");
+                }
+            }
+            return isValid;
+        }
+
+        function updateProgressUI() {
+            const fill = document.getElementById('progressFill');
+            fill.style.width = ((currentStep) / 3) * 100 + '%';
+
+            document.querySelectorAll('.step-label').forEach((label, index) => {
+                const stepNum = index + 1;
+                label.classList.remove('active', 'completed');
+                
+                if (stepNum < currentStep) {
+                    label.classList.add('completed');
+                } else if (stepNum === currentStep) {
+                    label.classList.add('active');
+                }
+            });
+        }
+
+        function nextStep(step) {
+            if (!validateStep(currentStep)) return;
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            updateProgressUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep = step;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            updateProgressUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Form Submission Logic ---
+        document.getElementById("adoptionForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            if (!validateStep(3)) return;
+
+            const submitBtn = document.getElementById("submitBtn");
+            const submitIcon = document.getElementById("submitIcon");
+            const spinner = document.getElementById("btnSpinner");
+            const btnText = submitBtn.querySelector("span");
+
+            // UI Loading state
+            submitBtn.style.pointerEvents = "none";
+            submitIcon.style.display = "none";
+            spinner.style.display = "block";
+            btnText.innerText = "Submitting...";
+
+            const yard = document.querySelector('input[name="yard"]:checked');
+
+            const data = {
+                pet_id: petId,
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                housing: document.getElementById("housing").value,
+                yard: yard ? yard.value : null,
+                experience: document.getElementById("experience").value,
+                hours_alone: document.getElementById("hoursAlone").value
+            };
+
+            try {
+                const res = await fetch("/api/adopt/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+                const response = await res.json();
+
+                if (response.status === "success") {
+                    document.getElementById("mainHeader").style.display = "none";
+                    document.getElementById("formWrapper").style.display = "none";
+                    document.getElementById("success-message").style.display = "block";
+                } else {
+                    alert(response.message || "Submission failed");
+                    resetButton();
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred. Please check if the backend is running.");
+                resetButton();
+            }
+        });
+
+        function resetButton() {
+            const submitBtn = document.getElementById("submitBtn");
+            const submitIcon = document.getElementById("submitIcon");
+            const spinner = document.getElementById("btnSpinner");
+            const btnText = submitBtn.querySelector("span");
+
+            submitBtn.style.pointerEvents = "auto";
+            submitIcon.style.display = "block";
+            spinner.style.display = "none";
+            btnText.innerText = "Submit Application";
+        }
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <h3>PetCrib</h3>
+            <p>Connecting pets with loving families since 2025.</p>
+            <div class="footer-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <p>&copy; 2025 PetCrib. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

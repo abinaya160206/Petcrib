@@ -1,0 +1,468 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petcrib - Login</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Poppins:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script>
+        // Redirect if already logged in
+        if (localStorage.getItem("isLoggedIn") === "true") {
+            window.location.href = "{% url 'dashboard' %}";
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #1e40c7;
+            --secondary: #18f9ae;
+            --tertiary: #83b5d5;
+            --accent: #939B62;
+            --background: #FDF9F1;
+            --text-main: #4A4A4A;
+            --text-light: #7A7A7A;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--background);
+            background-image: radial-gradient(var(--secondary) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Animated Background Blobs */
+        .blob-bg {
+            position: fixed;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: var(--tertiary);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        .blob-bg2 {
+            position: fixed;
+            bottom: -150px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            z-index: -1;
+            animation: float 12s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 40px) scale(1.1); }
+        }
+
+        .login-wrapper {
+            display: flex;
+            width: 900px;
+            max-width: 95%;
+            height: 600px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            z-index: 10;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-hero {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .login-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .login-form-area {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .form-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: #F7F7F7;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: var(--white);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(255, 178, 107, 0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2em;
+            user-select: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 123, 84, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(255, 123, 84, 0.4);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.95em;
+            color: var(--text-light);
+        }
+
+        .signup-link a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Success Message Styling */
+        .success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 20;
+            padding: 40px;
+            box-sizing: border-box;
+            border-radius: 0 30px 30px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-overlay h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--accent);
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .login-wrapper { flex-direction: column; height: auto; }
+            .login-hero { height: 200px; }
+            .login-form-area { padding: 30px 20px; }
+            .success-overlay { border-radius: 30px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="#" class="btn-donate">👤</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <div class="blob-bg"></div>
+    <div class="blob-bg2"></div>
+    <main>
+        <div class="login-wrapper">
+        <div class="login-hero">
+            <img src="login_hero.png" alt="Happy pets" onerror="this.src='https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=600'">
+            <div class="hero-content">
+                <h2>Welcome to PetCrib 🐾</h2>
+                <p>Log in to find your perfect furry companion.</p>
+            </div>
+        </div>
+
+        <div class="login-form-area">
+            <div id="successOverlay" class="success-overlay">
+                <h2>✅ Login Successful</h2>
+                <p>Welcome to <strong>PetCrib</strong> 🐶🐱</p>
+                <p>Redirecting to Your dashboard...</p>
+            </div>
+
+            <a href="{% url 'home' %}" class="app-logo">
+                <img src="{% static 'images/plogo.jpeg' %}" alt="Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/40x40/FF7B54/FFFFFF?text=P'">
+                <span class="logo-text">Petcrib</span>
+            </a>
+
+            <div class="form-header">
+                <h1>Log In</h1>
+                <p>Please enter your details to continue.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <span id="togglePassword" class="toggle-password">👁</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+
+                <p class="signup-link">
+                    Don’t have an account? <a href="{% url 'signup' %}">Sign Up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Password Toggle Logic
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            const passwordField = document.getElementById("password");
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                this.innerText = "🙈";
+            } else {
+                passwordField.type = "password";
+                this.innerText = "👁";
+            }
+        });
+
+        // Form Submission Logic
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const pass = document.getElementById("password").value.trim();
+            const btn = this.querySelector('.login-btn');
+            const originalText = btn.innerText;
+
+            if (!email || !pass) {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+            // Show loading state
+            btn.innerText = 'Logging in...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            fetch("/api/login/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: pass
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success" || data.ok) { // Inclusive of simulation or actual API
+                    // Save login info
+                    const userData = data.user || { email: email, username: email };
+                    localStorage.setItem("userEmail", userData.email);
+                    localStorage.setItem("userName", userData.first_name || userData.username || email);
+                    localStorage.setItem("isLoggedIn", "true");
+
+                    // Show success overlay
+                    document.getElementById('successOverlay').style.display = 'flex';
+
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = "{% url 'dashboard' %}";
+                    }, 2000);
+
+                } else {
+                    btn.innerText = originalText;
+                    btn.style.opacity = '1';
+                    btn.disabled = false;
+                    alert(data.message || "Invalid email or password");
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                
+                // For demonstration purposes, if server is off, we can still simulate success 
+                // but officially we should alert. Let's keep the alert and a small hint.
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+                btn.disabled = false;
+                alert("Server error. Please check if your Django backend is running at http://127.0.0.1:8000");
+                
+                // OPTIONAL: Uncomment below to force success for UI testing without backend
+                /*
+                localStorage.setItem("userEmail", email);
+                document.getElementById('successOverlay').style.display = 'flex';
+                setTimeout(() => { window.location.href = "../homepage/home.html"; }, 2000);
+                */
+            });
+        });
+    </script>
+</body>
+
+</html>

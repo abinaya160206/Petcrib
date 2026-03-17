@@ -1,0 +1,533 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Parenting Hints</title>
+    <link rel="icon" href="{% static 'images/plogo.jpeg' %}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <script src="{% static 'js/auth.js' %}"></script>
+    
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --container-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            
+            --dog-primary: #2e87f4;
+            --dog-secondary: #fffaf0;
+            --dog-accent: #0e25f6;
+            
+            --cat-primary: #9f7aea;
+            --cat-secondary: #faf5ff;
+            --cat-accent: #6b46c1;
+            
+            --active-theme: var(--dog-primary);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #e2e8f0 0%, #edf2f7 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            transition: background 0.6s ease;
+        }
+
+        body.cat-mode {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d8fd 100%);
+        }
+
+        .hints-wrapper {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+        }
+
+        .content-header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #2098dd, #55bbf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            transition: background 0.5s ease;
+        }
+
+        body.cat-mode h1 {
+            background: linear-gradient(to right, #6b46c1, #9f7aea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tabs-container {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 6px;
+            border-radius: 50px;
+            position: relative;
+            margin-bottom: 10px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+        }
+
+        body.cat-mode .tabs-container {
+            background: #e9d8fd;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.cat-mode .tab-btn {
+            color: #805ad5;
+        }
+
+        .tab-btn i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn:hover i {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tab-btn.active {
+            color: white !important;
+        }
+
+        .tab-background {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            height: calc(100% - 12px);
+            width: calc(50% - 6px);
+            background: var(--dog-primary);
+            border-radius: 50px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 4px 12px rgba(246, 173, 85, 0.4);
+            z-index: 1;
+        }
+
+        body.cat-mode .tab-background {
+            left: calc(50%);
+            background: var(--cat-primary);
+            box-shadow: 0 4px 12px rgba(159, 122, 234, 0.4);
+        }
+
+        .content-area {
+            padding: 30px 40px 50px;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeSlideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hints-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .hint-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 
+                        0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hint-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--active-theme);
+            transition: background 0.4s ease;
+        }
+
+        body.cat-mode .hint-card::before {
+            background: var(--cat-primary);
+        }
+
+        .hint-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+                        0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--active-theme);
+            background: var(--dog-secondary);
+            transition: all 0.4s ease;
+        }
+
+        body.cat-mode .icon-box {
+            color: var(--cat-primary);
+            background: var(--cat-secondary);
+        }
+
+        .hint-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .hint-list {
+            list-style: none;
+        }
+
+        .hint-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        .hint-list li::before {
+            content: '\f1b0';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 0.8rem;
+            color: var(--active-theme);
+            opacity: 0.7;
+        }
+
+        body.cat-mode .hint-list li::before {
+            color: var(--cat-primary);
+            content: '\f6be';
+        }
+
+        @media (max-width: 768px) {
+            .content-area {
+                padding: 20px;
+            }
+            header {
+                padding: 30px 20px 10px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body id="app-body">
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'home' %}" class="logo">Pet<span>Crib</span> 🐾</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'adopt' %}">Adopt me</a></li>
+                <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+                <li><a href="{% url 'wellness' %}" class="active">Buddy wellness</a></li>
+                <li><a href="{% url 'reviews' %}">Reviews</a></li>
+                <li><a href="{% url 'contact' %}">Contact us</a></li>
+            </ul>
+            
+            <div class="auth-links">
+                <a href="{% url 'signup' %}" class="auth-link">Register</a>
+                <a href="{% url 'login' %}" class="auth-link">Login</a>
+                <a href="{% url 'donation' %}" class="btn-donate">Donate ❤</a>
+                <a href="#" class="btn-donate">👤</a>
+            </div>
+            
+        </nav>
+    </header>
+
+    <div style="padding: 0 20px 40px; display: flex; justify-content: center; align-items: center; margin-top: 40px;">
+<div class="hints-wrapper">
+    <div class="content-header">
+        <h1>Pet Parenting Guide</h1>
+        <div class="tabs-container">
+            <div class="tab-background" id="tab-bg"></div>
+            <button class="tab-btn active" onclick="switchTab('dog')" id="btn-dog">
+                <i class="fa-solid fa-dog"></i> Dog Hints
+            </button>
+            <button class="tab-btn" onclick="switchTab('cat')" id="btn-cat">
+                <i class="fa-solid fa-cat"></i> Cat Hints
+            </button>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <!-- Dog Section -->
+        <div id="content-dog" class="tab-content active" style="display: block;">
+            <div class="hints-grid">
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-house"></i></div>
+                        <h3>Daily Care</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Establish a consistent daily routine for feeding, walks, and playtime.</li>
+                        <li>Ensure they have a safe, comfortable den/bed where they can relax.</li>
+                        <li>Provide fresh, clean water accessible at all times.</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-bone"></i></div>
+                        <h3>Food and Nutrition</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Choose high-quality dog food appropriate for their age, size, and activity level.</li>
+                        <li>Follow feeding guidelines and avoid overfeeding to prevent obesity.</li>
+                        <li>Consult your vet before introducing any human foods (many are toxic!).</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-stethoscope"></i></div>
+                        <h3>Health and Hygiene</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Schedule regular veterinary check-ups and vaccinations.</li>
+                        <li>Maintain a consistent flea, tick, and heartworm prevention program.</li>
+                        <li>Brush their teeth regularly, and ensure routine nail trimming and bathing.</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-person-walking-with-cane"></i></div>
+                        <h3>Exercise and Training</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Provide daily physical exercise tailored to their breed.</li>
+                        <li>Use positive reinforcement techniques for training (treats, praise).</li>
+                        <li>Enroll in basic obedience classes for socialization and manners.</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-heart"></i></div>
+                        <h3>Emotional Care</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Spend dedicated quality time with your dog every day.</li>
+                        <li>Learn to recognize signs of stress or anxiety.</li>
+                        <li>Socialize them early and continuously with people and other well-behaved dogs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cat Section -->
+        <div id="content-cat" class="tab-content">
+            <div class="hints-grid">
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-couch"></i></div>
+                        <h3>Home Environment</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Provide plenty of vertical space (cat trees, shelves) for climbing and observation.</li>
+                        <li>Place litter boxes in quiet, accessible locations and scoop daily.</li>
+                        <li>Ensure safe scratching posts are available to protect your furniture.</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-bowl-food"></i></div>
+                        <h3>Food & Water</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Feed a balanced, cat-specific diet (they are obligate carnivores!).</li>
+                        <li>Consider a mix of wet and dry food as recommended by your vet.</li>
+                        <li>Use a water fountain or wide bowls, some cats dislike their whiskers touching the edges.</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-suitcase-medical"></i></div>
+                        <h3>Health Care</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Schedule annual vet visits, even for indoor cats.</li>
+                        <li>Monitor weight closely; obesity is a major health risk for cats.</li>
+                        <li>Groom regularly to manage shedding and prevent hairballs.</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-gamepad"></i></div>
+                        <h3>Play & Stimulation</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Engage in daily interactive play using feather wands or laser pointers.</li>
+                        <li>Rotate toys to keep their environment mentally stimulating.</li>
+                        <li>Provide puzzle feeders to challenge their natural hunting instincts.</li>
+                    </ul>
+                </div>
+
+                <div class="hint-card">
+                    <div class="card-header">
+                        <div class="icon-box"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                        <h3>Love & Bonding</h3>
+                    </div>
+                    <ul class="hint-list">
+                        <li>Respect their need for space; let them approach you first.</li>
+                        <li>Use slow blinks to communicate comfort and affection.</li>
+                        <li>Create a predictable routine, cats thrive on consistency.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<script>
+    function switchTab(pet) {
+        const dogContent = document.getElementById('content-dog');
+        const catContent = document.getElementById('content-cat');
+        const appBody = document.getElementById('app-body');
+        const btnDog = document.getElementById('btn-dog');
+        const btnCat = document.getElementById('btn-cat');
+        const bg = document.getElementById('tab-bg');
+
+        // Reset display
+        dogContent.style.display = 'none';
+        catContent.style.display = 'none';
+
+        // Brief animation reset
+        dogContent.style.animation = 'none';
+        dogContent.style.opacity = '0';
+        catContent.style.animation = 'none';
+        catContent.style.opacity = '0';
+
+        // Force reflow
+        void dogContent.offsetWidth;
+
+        if (pet === 'dog') {
+            appBody.classList.remove('cat-mode');
+            
+            btnDog.classList.add('active');
+            btnCat.classList.remove('active');
+
+            dogContent.style.display = 'block';
+            dogContent.style.animation = 'fadeSlideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+        } else {
+            appBody.classList.add('cat-mode');
+            
+            btnCat.classList.add('active');
+            btnDog.classList.remove('active');
+
+            catContent.style.display = 'block';
+            catContent.style.animation = 'fadeSlideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+        }
+    }
+</script>
+    <footer>
+        <div class="footer-content">
+            <h3>PetCrib</h3>
+            <p>Connecting pets with loving families since 2025.</p>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </div>
+            <p>&copy; 2025 PetCrib. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
